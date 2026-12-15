@@ -143,7 +143,8 @@ test('model cannot select an unavailable instructor or duplicate a person across
     }),
   )
 })
-test('assignment approval and instructor acceptance remain distinct', () => {
+test('assignment approval and instructor acceptance remain distinct', (t) => {
+  t.mock.method(Date, 'now', () => now)
   const db = seed(now)
   // Operations read the wall clock plus the demo offset; pin it to the seeded date.
   db.demo.clockOffset = now - Date.now()
