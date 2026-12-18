@@ -42,6 +42,10 @@ async function secret(name: string): Promise<string | undefined> {
   return data || undefined
 }
 const models = ['claude-haiku-5-5', 'claude-sonnet-5-5']
+// Staffing picks a few instructors from a pre-filtered list, so light reasoning is enough.
+// Both models think adaptively by default (Haiku 5.5 at medium effort), and hidden
+// reasoning is billed and generated as output tokens, which dominate response time.
+const AI_EFFORT = 'low'
 const checked = <T>(r: { data: T; error: unknown }) => {
   if (r.error) throw new Error('Database operation failed. Please refresh and try again.')
   return r.data as NonNullable<T>
